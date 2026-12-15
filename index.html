@@ -25,24 +25,65 @@
   legend{font:600 1.15rem/1.2 var(--display);padding:0 6px;margin-left:-6px}
   .hint{color:var(--muted);font-size:.9rem;margin:2px 0 14px}
 
-  .product{padding:14px 0;border-top:1px solid var(--line)}
+  .product{padding:16px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:116px minmax(0,1fr);gap:16px;align-items:center}
+  .product-photo{width:116px;aspect-ratio:1/1;object-fit:cover;border-radius:15px;background:#f7f5fb;border:1px solid var(--line);display:block}
+  .product-info{min-width:0}
+  .address-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+  .address-grid .full{grid-column:1/-1}
+  select{width:100%;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+  @media(max-width:420px){.product{grid-template-columns:88px minmax(0,1fr)}.product-photo{width:88px}.address-grid{grid-template-columns:1fr}}
   .product:first-of-type{border-top:0;padding-top:4px}
-  .p-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:8px}
-  .p-head strong{font:600 1.05rem var(--display)}
-  .price{color:var(--muted);font-size:.92rem}
-  .variants{display:flex;flex-wrap:wrap;gap:10px 14px}
-  .vrow{display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:12px;padding:4px 6px 4px 12px}
-  .vrow .vlabel{font-weight:600;min-width:2ch}
-  .stepper{display:flex;align-items:center;gap:2px}
-  .stepper button{width:36px;height:36px;border:0;border-radius:10px;background:var(--surface);color:var(--ink);font:600 1.2rem/1 var(--body);cursor:pointer;border:1px solid var(--line)}
-  .stepper button:active{background:var(--pink)}
-  .stepper output{min-width:2.2ch;text-align:center;font-weight:600}
+  .p-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;align-items:baseline;margin-bottom:10px}
+  .p-head strong{font:600 1.08rem var(--display);letter-spacing:-.01em}
+  .price{color:var(--accent-dark);font-size:.92rem;font-weight:600;white-space:nowrap}
+  .order-builder{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+  .field-label{display:block;margin:0 0 7px;font-size:.72rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:#81769D}
+  .select-wrap{position:relative}
+  .pretty-select{appearance:none;-webkit-appearance:none;width:100%;min-height:49px;padding:12px 42px 12px 15px;border:1px solid #E4DFF0;border-radius:15px;background:#fff;color:var(--ink);font:600 .96rem var(--body);cursor:pointer;box-shadow:0 2px 8px rgba(47,35,82,.045);transition:border-color .18s,box-shadow .18s,background .18s}
+  .pretty-select:hover{border-color:#C8BDEB;background:#FEFDFF;box-shadow:0 4px 12px rgba(91,75,219,.08)}
+  .pretty-select:focus{outline:none;border-color:#8F80E8;box-shadow:0 0 0 4px rgba(91,75,219,.12)}
+  .select-wrap:after{content:"";position:absolute;right:16px;top:18px;width:8px;height:8px;border-right:1.8px solid #8276A4;border-bottom:1.8px solid #8276A4;transform:rotate(45deg);pointer-events:none}
+  .add-row{display:flex;align-items:center;gap:10px;margin-top:11px}
+  .add-item{flex:1;min-height:45px;border:1px solid #DCD5F1;border-radius:14px;background:#F5F2FF;color:#5142C6;font:700 .9rem var(--body);letter-spacing:.01em;cursor:pointer;transition:transform .12s,background .12s,border-color .12s,box-shadow .12s}
+  .add-item:hover{background:#EEE9FF;border-color:#BFB4EF;box-shadow:0 3px 10px rgba(91,75,219,.08)}
+  .add-item:active{transform:scale(.985)}
+  .added-note{font-size:.78rem;color:var(--muted);min-height:1.2em}
+  .cart-list{display:grid;gap:8px;margin-top:14px}
+  .cart-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid #E9E5F2;border-radius:12px;background:#FBFAFE}
+  .cart-item small{display:block;color:var(--muted);font-size:.8rem}
+  .cart-remove{border:0;background:transparent;color:#8A80A5;font:600 .82rem var(--body);padding:6px;cursor:pointer}
+  .cart-remove:hover{color:var(--danger)}
+  @media(max-width:420px){.product{grid-template-columns:88px minmax(0,1fr);gap:12px}.product-photo{width:88px}.order-builder{gap:8px}.pretty-select{padding-left:10px;padding-right:32px}}
 
   label{display:block;font-weight:600;font-size:.95rem;margin:14px 0 6px}
   label:first-of-type{margin-top:0}
   input[type=text],input[type=email],input[type=tel],textarea{width:100%;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
   textarea{min-height:84px;resize:vertical}
-  input[type=file]{width:100%;font:inherit;padding:10px;border:1px dashed var(--accent);border-radius:10px;background:var(--bg)}
+  .region-field{margin-top:4px}
+  .region-field .select-wrap{margin-top:7px}
+  .region-select{min-height:54px;padding-left:16px;background:linear-gradient(135deg,#fff 0%,#FAF8FF 100%);border-color:#DCD5F1;font-weight:600}
+  .region-hint{margin:7px 0 0;color:var(--muted);font-size:.82rem}
+  .upload-box{position:relative;margin-top:7px;padding:17px;border:1.5px dashed #C9BFE8;border-radius:17px;background:linear-gradient(135deg,#FBFAFF 0%,#F4F0FF 100%);transition:border-color .18s,background .18s,box-shadow .18s}
+  .upload-box:hover,.upload-box:focus-within{border-color:#9788E2;background:#F8F5FF;box-shadow:0 0 0 4px rgba(91,75,219,.07)}
+  .upload-main{display:flex;align-items:center;gap:12px}
+  .upload-icon{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border-radius:13px;background:#EAE5FC;color:#5B4BDB;font-size:1.2rem}
+  .upload-copy{min-width:0;flex:1}
+  .upload-title{display:block;font-weight:700;font-size:.92rem;color:var(--ink)}
+  .upload-subtitle{display:block;margin-top:2px;color:var(--muted);font-size:.78rem}
+  .upload-box input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+  .upload-action{display:inline-flex;align-items:center;justify-content:center;margin-top:13px;padding:9px 14px;border:1px solid #DCD5F1;border-radius:11px;background:#fff;color:#5142C6;font-size:.82rem;font-weight:700;box-shadow:0 2px 7px rgba(47,35,82,.04)}
+  .upload-filename{display:block;margin-top:9px;color:#5142C6;font-size:.8rem;font-weight:600;overflow-wrap:anywhere}
+  .upload-preview{display:none;align-items:center;gap:12px;margin-top:14px;padding:10px;background:rgba(255,255,255,.78);border:1px solid #DCEBDD;border-radius:13px}
+  .upload-preview.visible{display:flex}
+  .upload-preview img{width:68px;height:68px;object-fit:cover;border-radius:9px;border:1px solid #E5E0EF;background:#fff}
+  .upload-preview-copy{min-width:0;flex:1}
+  .upload-status{display:block;color:#287447;font-size:.8rem;font-weight:700}
+  .upload-preview-name{display:block;margin-top:3px;color:var(--muted);font-size:.75rem;overflow-wrap:anywhere}
+  .upload-remove{position:relative;z-index:3;flex:0 0 auto;border:1px solid #E8C9D0;border-radius:10px;background:#FFF7F8;color:#A33B52;padding:8px 11px;font:600 .78rem var(--body);cursor:pointer}
+  .upload-remove:hover{background:#FDECEF;border-color:#D99AA8}
+  .upload-box.has-file{border-style:solid;border-color:#B9DCCB;background:linear-gradient(135deg,#FBFFFC 0%,#F0FAF4 100%)}
+  .upload-box.has-file .upload-icon{background:#E0F3E7;color:#287447}
+  .upload-box.has-file .upload-filename{color:#287447}
   :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   .opt{font-weight:400;color:var(--muted)}
 
@@ -64,6 +105,7 @@
   .bar{position:sticky;bottom:0;margin:8px -18px 0;background:var(--surface);padding:14px 18px calc(14px + env(safe-area-inset-bottom,0px));border-top:4px solid transparent;border-image:var(--holo) 1;display:flex;align-items:center;justify-content:space-between;gap:14px}
   .bar .t-label{color:var(--muted);font-size:.85rem;margin:0}
   .bar .t-amount{font:800 1.35rem var(--display);margin:0}
+  .bar .t-note{color:var(--muted);font-size:.72rem;margin:3px 0 0}
   .btn{border:0;border-radius:12px;background:var(--accent);color:#fff;font:600 1rem var(--body);padding:14px 22px;cursor:pointer}
   .btn:hover{background:var(--accent-dark)}
   .btn[disabled]{opacity:.6;cursor:wait}
@@ -88,7 +130,7 @@
   <form id="orderForm" novalidate>
     <fieldset>
       <legend>Items</legend>
-      <p class="hint">Use + and − to set how many you want.</p>
+      <p class="hint">Choose a size and quantity, then add each combination to your order. You can add more than one size.</p>
       <div id="products"></div>
     </fieldset>
 
@@ -100,8 +142,27 @@
       <input id="email" type="email" autocomplete="email" required maxlength="120">
       <label for="phone">Mobile number</label>
       <input id="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="30">
-      <label for="address">Delivery address</label>
-      <textarea id="address" autocomplete="street-address" required maxlength="300"></textarea>
+      <label>Delivery address</label>
+      <div class="address-grid">
+        <div class="full"><label for="street">Street / House number</label><input id="street" type="text" autocomplete="address-line1" required maxlength="120"></div>
+        <div><label for="barangay">Barangay</label><input id="barangay" type="text" required maxlength="100"></div>
+        <div><label for="city">Municipality / City</label><input id="city" type="text" autocomplete="address-level2" required maxlength="100"></div>
+        <div><label for="province">Province</label><input id="province" type="text" autocomplete="address-level1" required maxlength="100"></div>
+        <div><label for="zipcode">ZIP Code</label><input id="zipcode" type="text" inputmode="numeric" autocomplete="postal-code" required maxlength="10"></div>
+      </div>
+      <div class="region-field">
+        <label for="region">Delivery region</label>
+        <div class="select-wrap">
+          <select id="region" class="pretty-select region-select" required>
+            <option value="">Choose where your order will be delivered</option>
+            <option value="Metro Manila">Metro Manila — ₱100</option>
+            <option value="Luzon">Luzon — ₱110</option>
+            <option value="Visayas">Visayas — ₱150</option>
+            <option value="Mindanao">Mindanao — ₱190</option>
+          </select>
+        </div>
+        <p class="region-hint">Your shipping fee will be added automatically to your total.</p>
+      </div>
       <label for="notes">Notes <span class="opt">(optional)</span></label>
       <textarea id="notes" maxlength="500"></textarea>
     </fieldset>
@@ -114,7 +175,26 @@
       <label for="reference">Reference number</label>
       <input id="reference" type="text" required maxlength="60" autocomplete="off">
       <label for="shot">Payment screenshot</label>
-      <input id="shot" type="file" accept="image/*" required>
+      <div class="upload-box" id="uploadBox">
+        <div class="upload-main">
+          <span class="upload-icon" aria-hidden="true">↑</span>
+          <span class="upload-copy">
+            <span class="upload-title">Upload your payment screenshot</span>
+            <span class="upload-subtitle">JPG, PNG or other image formats</span>
+          </span>
+        </div>
+        <span class="upload-action">Choose file</span>
+        <span class="upload-filename" id="uploadFilename">No file selected yet</span>
+        <div class="upload-preview" id="uploadPreview" aria-live="polite">
+          <img id="uploadPreviewImage" alt="Preview of uploaded payment screenshot">
+          <span class="upload-preview-copy">
+            <span class="upload-status">✓ Screenshot attached</span>
+            <span class="upload-preview-name" id="uploadPreviewName"></span>
+          </span>
+          <button class="upload-remove" id="removeScreenshot" type="button" aria-label="Remove selected payment screenshot">Remove</button>
+        </div>
+        <input id="shot" type="file" accept="image/*" required aria-label="Choose one payment screenshot">
+      </div>
     </fieldset>
 
     <fieldset>
@@ -126,8 +206,9 @@
 
     <div class="bar">
       <div>
-        <p class="t-label">Total</p>
+        <p class="t-label" id="barLabel">Running total</p>
         <p class="t-amount" id="barTotal">₱0.00</p>
+        <p class="t-note" id="barNote">Shipping calculated when you select your region</p>
       </div>
       <button class="btn" id="submitBtn" type="submit">Place order</button>
     </div>
@@ -151,65 +232,76 @@ const CONFIG = {
   CURRENCY: "₱",
   // Save your QR images in the same folder as this file with these names
   PAYMENT: {
-    GCash:    { qr: "qr-gcash.png",    name: "Gi*****e A.", number: "09279835199" },
-    Maribank: { qr: "qr-maribank.png", name: "", number: "" }
+    GCash:    { qr: "qr-gcash.jpg",    name: "Gi*****e A.", number: "09279835199" },
+    Maribank: { qr: "qr-maribank.jpg", name: "", number: "" }
   },
   // price: null = "Price coming soon". Put a number (e.g. 450) once you have it.
   // variants: sizes or options, each one can be ordered separately. Use null for none.
   // IMPORTANT: names and prices must match the PRICES list in Code.gs
   PRODUCTS: [
-    { id: "shirt",     name: "Shirt",             price: 649, variants: ["S", "M", "L", "XL"] },
-    { id: "hoodie",    name: "Hoodie",            price: 899, variants: ["S", "M", "L", "XL"] },
-    { id: "trousers",  name: "Trousers",          price: 699, variants: ["S", "M", "L", "XL"] },
-    { id: "photobook", name: "Photobook",         price: 1999, variants: null },
-    { id: "photocard", name: "Unseen Photocards", price: 300, variants: null }
+    { id: "shirt",     name: "Shirt",             image: "shirt.jpg",      price: 649, variants: ["S", "M", "L", "XL"] },
+    { id: "hoodie",    name: "Hoodie",            image: "hoodie.jpg",     price: 899, variants: ["S", "M", "L", "XL"] },
+    { id: "trousers",  name: "Trousers",          image: "trousers.jpg",   price: 699, variants: ["S", "M", "L", "XL"] },
+    { id: "photobook", name: "Photobook",         image: "photobook.jpg",  price: 1999, variants: null },
+    { id: "photocard", name: "Unseen Photocards", image: "photocards.jpg", price: 300, variants: null }
   ]
 };
 /* ========================================= */
 
 const $ = (s, r = document) => r.querySelector(s);
 const money = n => CONFIG.CURRENCY + n.toLocaleString("en-PH", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-const qty = {};
+const cart = new Map();
 const keyOf = (p, v) => p.id + "|" + (v || "");
+const SHIPPING_FEES = { "Metro Manila": 100, "Luzon": 110, "Visayas": 150, "Mindanao": 190 };
+const shippingFee = () => SHIPPING_FEES[$("#region").value] ?? null;
 
 document.title = CONFIG.SHOP_NAME + " – Order Form";
 $("#shopName").textContent = CONFIG.SHOP_NAME;
 
-function lines() {
-  const out = [];
-  for (const p of CONFIG.PRODUCTS) {
-    const vs = p.variants && p.variants.length ? p.variants : [null];
-    for (const v of vs) {
-      const q = qty[keyOf(p, v)] || 0;
-      if (q > 0) out.push({ name: p.name, variant: v, qty: q, price: p.price });
-    }
-  }
-  return out;
-}
-function total() {
+function lines() { return Array.from(cart.values()); }
+function subtotal() {
   const ls = lines();
   if (ls.some(l => l.price == null)) return null;
-  return ls.reduce((s, l) => s + l.qty * l.price, 0);
+  return ls.reduce((sum, line) => sum + line.qty * line.price, 0);
 }
-
-function stepper(p, v) {
-  const k = keyOf(p, v);
-  const label = p.name + (v ? " " + v : "");
-  return `<span class="stepper">
-    <button type="button" data-key="${k}" data-d="-1" aria-label="Fewer ${label}">−</button>
-    <output id="q-${CSS.escape(k)}" aria-live="polite">0</output>
-    <button type="button" data-key="${k}" data-d="1" aria-label="More ${label}">+</button>
-  </span>`;
+function total() {
+  const sub = subtotal(), fee = shippingFee();
+  if (sub == null || fee == null) return null;
+  return sub + fee;
 }
 
 function renderProducts() {
   $("#products").innerHTML = CONFIG.PRODUCTS.map(p => {
     const priceText = p.price == null ? "Price coming soon" : money(p.price);
-    const rows = (p.variants && p.variants.length ? p.variants : [null]).map(v =>
-      `<div class="vrow">${v ? `<span class="vlabel">${v}</span>` : ""}${stepper(p, v)}</div>`
-    ).join("");
-    return `<div class="product"><div class="p-head"><strong>${p.name}</strong><span class="price">${priceText}</span></div><div class="variants">${rows}</div></div>`;
+    const sizeOptions = p.variants && p.variants.length
+      ? `<div><span class="field-label">Size</span><div class="select-wrap"><select class="pretty-select size-select" aria-label="Size for ${p.name}">${p.variants.map(v => `<option value="${v}">${v}</option>`).join("")}</select></div></div>`
+      : `<div><span class="field-label">Option</span><div class="select-wrap"><select class="pretty-select size-select" aria-label="Option for ${p.name}"><option value="">Standard</option></select></div></div>`;
+    const qtyOptions = Array.from({length:5},(_,i)=>`<option value="${i+1}" ${i===0?'selected':''}>${i+1}</option>`).join("");
+    return `<div class="product" data-product="${p.id}">
+      <img class="product-photo" src="${p.image}" alt="${p.name}" onerror="this.style.visibility='hidden'">
+      <div class="product-info">
+        <div class="p-head"><strong>${p.name}</strong><span class="price">${priceText}</span></div>
+        <div class="order-builder">${sizeOptions}<div><span class="field-label">Quantity</span><div class="select-wrap"><select class="pretty-select qty-select" aria-label="Quantity for ${p.name}">${qtyOptions}</select></div></div></div>
+        <div class="add-row"><button type="button" class="add-item" data-add="${p.id}">＋ Add to order</button></div>
+      </div>
+    </div>`;
   }).join("");
+}
+
+function addProduct(productId) {
+  const p = CONFIG.PRODUCTS.find(item => item.id === productId);
+  const card = document.querySelector(`[data-product="${productId}"]`);
+  if (!p || !card) return;
+  const variant = card.querySelector(".size-select").value || null;
+  const amount = Number(card.querySelector(".qty-select").value) || 1;
+  const key = keyOf(p, variant);
+  const existing = cart.get(key);
+  const nextQty = (existing?.qty || 0) + amount;
+  if (nextQty > 50) { msg("You can add up to 50 of the same size per order."); return; }
+  cart.set(key, { name:p.name, variant, qty:nextQty, price:p.price, productId:p.id });
+  card.querySelector(".qty-select").value = "1";
+  msg("");
+  refresh();
 }
 
 function renderPayment() {
@@ -229,21 +321,31 @@ function renderPayment() {
 }
 
 function refresh() {
-  const ls = lines(), t = total();
-  $("#summary").innerHTML = ls.length
-    ? ls.map(l => `<div class="summary-line"><span>${l.qty} × ${l.name}${l.variant ? " (" + l.variant + ")" : ""}</span><span>${l.price == null ? "—" : money(l.qty * l.price)}</span></div>`).join("")
-    : `<p class="summary-empty">Nothing added yet.</p>`;
-  const text = !ls.length ? money(0) : t == null ? "To be confirmed" : money(t);
-  $("#barTotal").textContent = text;
-  $("#payAmount").textContent = "Amount to pay: " + text;
+  const ls = lines(), sub = subtotal(), fee = shippingFee(), t = total();
+  const productLines = ls.length
+    ? ls.map((line, index) => `<div class="cart-item"><div><strong>${line.qty} × ${line.name}${line.variant ? ` (${line.variant})` : ""}</strong><small>${money(line.price * line.qty)}</small></div><button type="button" class="cart-remove" data-remove="${line.productId}|${line.variant || ""}">Remove</button></div>`).join("")
+    : `<p class="summary-empty">Nothing added yet. Add your selected items above.</p>`;
+  const shippingLine = `<div class="summary-line"><span>Shipping (${ $("#region").value || "Select region" })</span><span>${fee == null ? "Select region" : money(fee)}</span></div>`;
+  $("#summary").innerHTML = `<div class="cart-list">${productLines}</div>` + (ls.length ? `<div class="summary-line"><span>Subtotal</span><strong>${sub == null ? "—" : money(sub)}</strong></div>${shippingLine}` : "");
+  // Keep a live running amount visible while customers build their cart.
+  // Before region selection, show the product subtotal; afterwards show subtotal + shipping.
+  const runningAmount = sub == null ? "Price to be confirmed" : money(fee == null ? (sub || 0) : ((sub || 0) + fee));
+  $("#barLabel").textContent = fee == null ? "Running subtotal" : "Running total";
+  $("#barTotal").textContent = runningAmount;
+  $("#barNote").textContent = fee == null ? "Shipping added after you choose your delivery region" : `Includes ${money(fee)} shipping`;
+  const paymentText = !ls.length ? money(0) : (t == null ? (sub == null ? "To be confirmed" : money(sub) + " + shipping") : money(t));
+  $("#payAmount").textContent = "Amount to pay: " + paymentText;
 }
 
+$("#region").addEventListener("change", refresh);
 $("#products").addEventListener("click", e => {
-  const b = e.target.closest("button[data-key]");
-  if (!b) return;
-  const k = b.dataset.key;
-  qty[k] = Math.max(0, Math.min(50, (qty[k] || 0) + Number(b.dataset.d)));
-  document.getElementById("q-" + k).textContent = qty[k];
+  const button = e.target.closest("button[data-add]");
+  if (button) addProduct(button.dataset.add);
+});
+$("#summary").addEventListener("click", e => {
+  const button = e.target.closest("button[data-remove]");
+  if (!button) return;
+  cart.delete(button.dataset.remove);
   refresh();
 });
 
@@ -265,12 +367,56 @@ function compress(file, maxSide = 1280, quality = 0.8) {
 
 const msg = t => { $("#msg").textContent = t || ""; };
 
+// Show a thumbnail after selection and allow customers to remove/replace it before submitting.
+let uploadPreviewUrl = null;
+function clearScreenshot(message = "No file selected yet") {
+  const box = $("#uploadBox");
+  const preview = $("#uploadPreview");
+  $("#shot").value = "";
+  if (uploadPreviewUrl) URL.revokeObjectURL(uploadPreviewUrl);
+  uploadPreviewUrl = null;
+  box.classList.remove("has-file");
+  $("#uploadFilename").textContent = message;
+  preview.classList.remove("visible");
+  $("#uploadPreviewImage").removeAttribute("src");
+  $("#uploadPreviewName").textContent = "";
+}
+
+$("#shot").addEventListener("change", () => {
+  const file = $("#shot").files && $("#shot").files[0];
+  const box = $("#uploadBox");
+  const preview = $("#uploadPreview");
+  if (uploadPreviewUrl) URL.revokeObjectURL(uploadPreviewUrl);
+  uploadPreviewUrl = null;
+  if (!file) {
+    clearScreenshot();
+    return;
+  }
+  if (!file.type.startsWith("image/")) {
+    clearScreenshot("Please choose an image file.");
+    return;
+  }
+  uploadPreviewUrl = URL.createObjectURL(file);
+  $("#uploadPreviewImage").src = uploadPreviewUrl;
+  $("#uploadPreviewName").textContent = file.name;
+  $("#uploadFilename").textContent = "Your screenshot is ready to submit.";
+  preview.classList.add("visible");
+  box.classList.add("has-file");
+});
+
+$("#removeScreenshot").addEventListener("click", (event) => {
+  event.preventDefault();
+  event.stopPropagation();
+  clearScreenshot("Screenshot removed. Choose another file if needed.");
+});
+
 $("#orderForm").addEventListener("submit", async e => {
   e.preventDefault();
   msg("");
   const ls = lines();
   if (!ls.length) return msg("Add at least one item to your order.");
   if (!e.target.reportValidity()) return;
+  if (shippingFee() == null) return msg("Please select your delivery region.");
   if (CONFIG.APPS_SCRIPT_URL.includes("PASTE_")) return msg("The order form isn’t connected yet. Add the Apps Script URL in index.html.");
 
   const btn = $("#submitBtn");
@@ -279,7 +425,14 @@ $("#orderForm").addEventListener("submit", async e => {
     const screenshot = await compress($("#shot").files[0]);
     const payload = {
       name: $("#name").value, email: $("#email").value, phone: $("#phone").value,
-      address: $("#address").value, notes: $("#notes").value,
+      address: [
+        $("#street").value, "Barangay " + $("#barangay").value,
+        $("#city").value, $("#province").value, "ZIP " + $("#zipcode").value,
+        "Region: " + $("#region").value
+      ].join(", "),
+      region: $("#region").value,
+      shippingFee: shippingFee(),
+      notes: $("#notes").value,
       payment: document.querySelector("input[name=pay]:checked").value,
       reference: $("#reference").value,
       items: ls.map(({ name, variant, qty }) => ({ name, variant, qty })),
