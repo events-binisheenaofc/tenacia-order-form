@@ -28,8 +28,18 @@
   .product{padding:16px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:116px minmax(0,1fr);gap:16px;align-items:center}
   .product-photo{width:116px;aspect-ratio:1/1;object-fit:cover;border-radius:15px;background:#f7f5fb;border:1px solid var(--line);display:block}
   .product-info{min-width:0}
-  .address-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+  .address-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:14px;row-gap:17px}
   .address-grid .full{grid-column:1/-1}
+  .address-grid>div{min-width:0}
+  .address-grid>div>label{margin:0 0 8px;line-height:1.35}
+  .address-grid input,.address-grid .select-wrap{margin-top:0}
+  .address-section-label{display:block;margin:0 0 14px;font-weight:700;font-size:.96rem;color:var(--ink)}
+  .region-field{margin-top:20px;padding-top:16px;border-top:1px solid #EEEAF5}
+  .region-field>label{margin:0 0 8px}
+  .address-select{margin-top:0;min-height:51px;background:linear-gradient(135deg,#fff 0%,#FAF8FF 100%);border-color:#DCD5F1;font-weight:600}
+  .address-select:disabled{opacity:.62;background:#F3F1F7;cursor:not-allowed}
+  .address-select option{color:#251B3A;background:#fff}
+  #addressStatus{margin:9px 0 0;color:var(--muted);font-size:.82rem}
   select{width:100%;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
   @media(max-width:420px){.product{grid-template-columns:88px minmax(0,1fr)}.product-photo{width:88px}.address-grid{grid-template-columns:1fr}}
   .product:first-of-type{border-top:0;padding-top:4px}
@@ -59,8 +69,7 @@
   label:first-of-type{margin-top:0}
   input[type=text],input[type=email],input[type=tel],textarea{width:100%;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
   textarea{min-height:84px;resize:vertical}
-  .region-field{margin-top:4px}
-  .region-field .select-wrap{margin-top:7px}
+  .region-field .select-wrap{margin-top:0}
   .region-select{min-height:54px;padding-left:16px;background:linear-gradient(135deg,#fff 0%,#FAF8FF 100%);border-color:#DCD5F1;font-weight:600}
   .region-hint{margin:7px 0 0;color:var(--muted);font-size:.82rem}
   .upload-box{position:relative;margin-top:7px;padding:17px;border:1.5px dashed #C9BFE8;border-radius:17px;background:linear-gradient(135deg,#FBFAFF 0%,#F4F0FF 100%);transition:border-color .18s,background .18s,box-shadow .18s}
@@ -136,20 +145,26 @@
 
     <fieldset>
       <legend>Your details</legend>
-      <label for="name">Full name</label>
-      <input id="name" type="text" autocomplete="name" required maxlength="100">
+      <div class="address-grid">
+        <div><label for="firstName">First name</label><input id="firstName" type="text" autocomplete="given-name" required maxlength="60" placeholder="First name"></div>
+        <div><label for="lastName">Last name</label><input id="lastName" type="text" autocomplete="family-name" required maxlength="60" placeholder="Last name"></div>
+      </div>
       <label for="email">Email <span class="opt">(your confirmation is sent here)</span></label>
       <input id="email" type="email" autocomplete="email" required maxlength="120">
       <label for="phone">Mobile number</label>
-      <input id="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="30">
+      <input id="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="30" placeholder="e.g. 09XXXXXXXXX">
+      <label for="xUsername">X (Twitter) username</label>
+      <input id="xUsername" type="text" autocomplete="username" required maxlength="50" placeholder="@yourusername">
+      <p class="region-hint">Please enter your X username so we can easily coordinate your order if needed.</p>
       <label>Delivery address</label>
       <div class="address-grid">
-        <div class="full"><label for="street">Street / House number</label><input id="street" type="text" autocomplete="address-line1" required maxlength="120"></div>
-        <div><label for="barangay">Barangay</label><input id="barangay" type="text" required maxlength="100"></div>
-        <div><label for="city">Municipality / City</label><input id="city" type="text" autocomplete="address-level2" required maxlength="100"></div>
-        <div><label for="province">Province</label><input id="province" type="text" autocomplete="address-level1" required maxlength="100"></div>
-        <div><label for="zipcode">ZIP Code</label><input id="zipcode" type="text" inputmode="numeric" autocomplete="postal-code" required maxlength="10"></div>
+        <div class="full"><label for="province">Province / Area</label><div class="select-wrap"><select id="province" class="pretty-select address-select" required><option value="">Loading provinces…</option></select></div></div>
+        <div class="full"><label for="city">City / Municipality</label><div class="select-wrap"><select id="city" class="pretty-select address-select" required disabled><option value="">Select province / area first</option></select></div></div>
+        <div class="full"><label for="barangay">Barangay</label><div class="select-wrap"><select id="barangay" class="pretty-select address-select" required disabled><option value="">Select city / municipality first</option></select></div></div>
+        <div class="full"><label for="zipcode">ZIP Code <span class="opt">(auto-filled; editable if needed)</span></label><input id="zipcode" type="text" inputmode="numeric" autocomplete="postal-code" required maxlength="10" placeholder="Auto-filled after selecting barangay"></div>
+        <div class="full"><label for="street">House No. / Street / Subdivision</label><input id="street" type="text" autocomplete="address-line1" required maxlength="120" placeholder="Enter house number, street, subdivision"></div>
       </div>
+      <p class="region-hint" id="addressStatus" aria-live="polite">Choose your province first, then your city and barangay.</p>
       <div class="region-field">
         <label for="region">Delivery region</label>
         <div class="select-wrap">
@@ -257,6 +272,122 @@ const shippingFee = () => SHIPPING_FEES[$("#region").value] ?? null;
 
 document.title = CONFIG.SHOP_NAME + " – Order Form";
 $("#shopName").textContent = CONFIG.SHOP_NAME;
+
+// Philippine Standard Geographic Code (PSGC) cascading address dropdowns.
+// Province is selected first. NCR and independent cities are included as special areas
+// because they do not belong to a province in the official PSGC hierarchy.
+const PSGC_BASE = "https://psgc.billyjamesramos.com/api/v1";
+let provinceOptions = [], cityOptions = [], barangayOptions = [];
+const addressNames = { province: "", city: "", barangay: "" };
+let postalTownMap = {};
+async function loadPostalCodes() {
+  try {
+    const response = await fetch("https://placecheck.bettergov.ph/data/postal/zip.json");
+    if (!response.ok) throw new Error("Postal list unavailable");
+    const data = await response.json();
+    postalTownMap = data.towns || {};
+  } catch (error) {
+    // Address selection still works; ZIP can be entered manually if the postal list is unavailable.
+    postalTownMap = {};
+  }
+}
+function updateZipForSelection() {
+  const cityCode = $("#city").value;
+  const barangayName = addressNames.barangay || "";
+  const zipInput = $("#zipcode");
+  const entries = postalTownMap[cityCode] || [];
+  if (!entries.length) {
+    zipInput.value = "";
+    zipInput.placeholder = "ZIP unavailable — please enter manually";
+    return;
+  }
+  const normalizedBarangay = barangayName.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const matchedArea = entries.find(([zip, area]) => area && normalizedBarangay && area.toLowerCase().replace(/[^a-z0-9]/g, "").includes(normalizedBarangay));
+  const mainZip = entries.find(([zip, area]) => !area);
+  const chosen = matchedArea || mainZip || entries[0];
+  zipInput.value = chosen[0];
+  zipInput.placeholder = "Auto-filled ZIP code";
+}
+async function psgc(path) {
+  const response = await fetch(PSGC_BASE + path);
+  if (!response.ok) throw new Error("Address list unavailable");
+  const json = await response.json();
+  if (json.error) throw new Error(json.error.message || "Address list unavailable");
+  return json.data || [];
+}
+function setAddressOptions(select, items, placeholder) {
+  select.innerHTML = `<option value="">${placeholder}</option>` + items.map(item => `<option value="${item.code}">${item.name}</option>`).join("");
+  select.disabled = items.length === 0;
+}
+async function loadProvinces() {
+  const province = $("#province"), status = $("#addressStatus");
+  province.disabled = true;
+  try {
+    provinceOptions = await psgc("/provinces?limit=100");
+    provinceOptions.sort((a,b) => a.name.localeCompare(b.name));
+    province.innerHTML = `<option value="">Select province / area</option>` +
+      provinceOptions.map(x => `<option value="${x.code}">${x.name}</option>`).join("") +
+      `<option value="area-ncr">Metro Manila (NCR)</option><option value="area-independent">Independent Cities / Special Areas</option>`;
+    province.disabled = false;
+    status.textContent = "Choose your province first, then your city / municipality and barangay.";
+  } catch (error) {
+    province.innerHTML = `<option value="">Could not load provinces — refresh to try again</option>`;
+    status.textContent = "We couldn't load the Philippine address list. Please refresh the page and try again.";
+  }
+}
+$("#province").addEventListener("change", async () => {
+  const selected = $("#province").value;
+  const city = $("#city"), barangay = $("#barangay"), status = $("#addressStatus");
+  addressNames.province = $("#province").selectedOptions[0]?.textContent || "";
+  addressNames.city = ""; addressNames.barangay = "";
+  $("#zipcode").value = "";
+  cityOptions = []; barangayOptions = [];
+  setAddressOptions(city, [], selected ? "Loading cities / municipalities…" : "Select province / area first");
+  setAddressOptions(barangay, [], "Select city / municipality first");
+  if (!selected) return;
+  city.disabled = true;
+  try {
+    if (selected === "area-ncr") {
+      cityOptions = await psgc("/regions/1300000000/cities-municipalities?province=none&limit=2000");
+    } else if (selected === "area-independent") {
+      const all = await psgc("/cities-municipalities?province=none&limit=2000");
+      cityOptions = all.filter(x => x.regionCode !== "1300000000");
+    } else {
+      cityOptions = await psgc(`/provinces/${encodeURIComponent(selected)}/cities-municipalities?limit=500`);
+    }
+    cityOptions.sort((a,b) => a.name.localeCompare(b.name));
+    setAddressOptions(city, cityOptions, "Select city / municipality");
+    status.textContent = cityOptions.length ? "Now choose your city / municipality." : "No cities or municipalities found for this selection.";
+  } catch (error) {
+    setAddressOptions(city, [], "Could not load cities — choose province again");
+    status.textContent = "We couldn't load the cities / municipalities. Please try selecting the province again.";
+  }
+});
+$("#city").addEventListener("change", async () => {
+  const selected = $("#city").value;
+  const barangay = $("#barangay"), status = $("#addressStatus");
+  addressNames.city = $("#city").selectedOptions[0]?.textContent || "";
+  addressNames.barangay = ""; $("#zipcode").value = ""; barangayOptions = [];
+  setAddressOptions(barangay, [], selected ? "Loading barangays…" : "Select city / municipality first");
+  if (!selected) return;
+  barangay.disabled = true;
+  try {
+    barangayOptions = await psgc(`/cities-municipalities/${encodeURIComponent(selected)}/barangays?limit=1000`);
+    barangayOptions.sort((a,b) => a.name.localeCompare(b.name));
+    setAddressOptions(barangay, barangayOptions, "Select barangay");
+    status.textContent = barangayOptions.length ? "Almost done — choose your barangay." : "No barangays found for this city / municipality.";
+  } catch (error) {
+    setAddressOptions(barangay, [], "Could not load barangays — choose city again");
+    status.textContent = "We couldn't load the barangays. Please try selecting the city / municipality again.";
+  }
+});
+$("#barangay").addEventListener("change", () => {
+  addressNames.barangay = $("#barangay").selectedOptions[0]?.textContent || "";
+  postalCodesReady.then(updateZipForSelection);
+  $("#addressStatus").textContent = addressNames.barangay ? "Address location selected. ZIP code has been filled automatically; please complete your street details." : "Choose your barangay.";
+});
+const postalCodesReady = loadPostalCodes();
+loadProvinces();
 
 function lines() { return Array.from(cart.values()); }
 function subtotal() {
@@ -415,6 +546,21 @@ $("#orderForm").addEventListener("submit", async e => {
   msg("");
   const ls = lines();
   if (!ls.length) return msg("Add at least one item to your order.");
+  // Explicit payment checks: a reference number and exactly one screenshot are required.
+  const referenceInput = $("#reference");
+  referenceInput.value = referenceInput.value.trim();
+  const screenshotInput = $("#shot");
+  if (!referenceInput.value) {
+    msg("Please enter your payment reference number.");
+    referenceInput.focus();
+    return;
+  }
+  if (!screenshotInput.files || screenshotInput.files.length !== 1) {
+    msg("Please upload one payment screenshot before submitting.");
+    $("#uploadBox").scrollIntoView({ behavior: "smooth", block: "center" });
+    screenshotInput.focus();
+    return;
+  }
   if (!e.target.reportValidity()) return;
   if (shippingFee() == null) return msg("Please select your delivery region.");
   if (CONFIG.APPS_SCRIPT_URL.includes("PASTE_")) return msg("The order form isn’t connected yet. Add the Apps Script URL in index.html.");
@@ -424,11 +570,14 @@ $("#orderForm").addEventListener("submit", async e => {
   try {
     const screenshot = await compress($("#shot").files[0]);
     const payload = {
-      name: $("#name").value, email: $("#email").value, phone: $("#phone").value,
+      firstName: $("#firstName").value.trim(), lastName: $("#lastName").value.trim(),
+      name: [$("#firstName").value.trim(), $("#lastName").value.trim()].filter(Boolean).join(" "),
+      email: $("#email").value, phone: $("#phone").value,
+      xUsername: $("#xUsername").value.trim().replace(/^@/, ""),
       address: [
-        $("#street").value, "Barangay " + $("#barangay").value,
-        $("#city").value, $("#province").value, "ZIP " + $("#zipcode").value,
-        "Region: " + $("#region").value
+        $("#street").value, "Barangay " + addressNames.barangay,
+        addressNames.city, addressNames.province, "ZIP " + $("#zipcode").value,
+        "Delivery area: " + $("#region").value
       ].join(", "),
       region: $("#region").value,
       shippingFee: shippingFee(),
