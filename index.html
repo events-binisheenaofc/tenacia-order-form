@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order Form</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F4F1FB; --surface:#FFFFFF; --ink:#251B3A; --muted:#675E7D; --line:#DAD3EC;
+    --accent:#5B4BDB; --accent-dark:#4637BD; --pink:#F7C6DC; --mint:#CFEFE2; --danger:#B3261E;
+    --holo:linear-gradient(100deg,#F7C6DC,#C9C2F5,#BFE6F2,#CFEFE2,#F7C6DC);
+    --display:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;
+    --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.5 var(--body);padding-bottom:env(safe-area-inset-bottom,0px)}
+  .wrap{max-width:640px;margin:0 auto;padding:32px 18px 0}
+  header h1{font:800 2.5rem/1.05 var(--display);letter-spacing:-.025em;margin:0 0 10px}
+  header p{margin:0 0 28px;color:var(--muted);max-width:46ch}
+  fieldset{border:1px solid var(--line);border-radius:16px;background:var(--surface);padding:20px 18px;margin:0 0 18px;min-width:0}
+  legend{font:600 1.15rem/1.2 var(--display);padding:0 6px;margin-left:-6px}
+  .hint{color:var(--muted);font-size:.9rem;margin:2px 0 14px}
+
+  .product{padding:14px 0;border-top:1px solid var(--line)}
+  .product:first-of-type{border-top:0;padding-top:4px}
+  .p-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-bottom:8px}
+  .p-head strong{font:600 1.05rem var(--display)}
+  .price{color:var(--muted);font-size:.92rem}
+  .variants{display:flex;flex-wrap:wrap;gap:10px 14px}
+  .vrow{display:flex;align-items:center;gap:8px;background:var(--bg);border-radius:12px;padding:4px 6px 4px 12px}
+  .vrow .vlabel{font-weight:600;min-width:2ch}
+  .stepper{display:flex;align-items:center;gap:2px}
+  .stepper button{width:36px;height:36px;border:0;border-radius:10px;background:var(--surface);color:var(--ink);font:600 1.2rem/1 var(--body);cursor:pointer;border:1px solid var(--line)}
+  .stepper button:active{background:var(--pink)}
+  .stepper output{min-width:2.2ch;text-align:center;font-weight:600}
+
+  label{display:block;font-weight:600;font-size:.95rem;margin:14px 0 6px}
+  label:first-of-type{margin-top:0}
+  input[type=text],input[type=email],input[type=tel],textarea{width:100%;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+  textarea{min-height:84px;resize:vertical}
+  input[type=file]{width:100%;font:inherit;padding:10px;border:1px dashed var(--accent);border-radius:10px;background:var(--bg)}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .opt{font-weight:400;color:var(--muted)}
+
+  .paytabs{display:flex;gap:10px;margin-bottom:14px}
+  .paytabs label{margin:0;flex:1;position:relative}
+  .paytabs input{position:absolute;opacity:0;inset:0}
+  .paytabs span{display:block;text-align:center;border:1px solid var(--line);border-radius:12px;padding:12px;font-weight:600;cursor:pointer;background:var(--surface)}
+  .paytabs input:checked + span{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .paytabs input:focus-visible + span{outline:3px solid var(--accent);outline-offset:2px}
+  .qr{text-align:center;background:var(--bg);border-radius:14px;padding:16px;margin-bottom:6px}
+  .qr img{max-width:260px;width:100%;height:auto;border-radius:10px;background:#fff;display:block;margin:0 auto 10px}
+  .qr .acct{margin:0;font-weight:600}
+  .qr .acct-sub{margin:0;color:var(--muted);font-size:.92rem}
+  .amount{font:800 1.5rem var(--display);margin:0 0 12px}
+
+  .summary-line{display:flex;justify-content:space-between;gap:12px;padding:6px 0}
+  .summary-empty{color:var(--muted);margin:0}
+
+  .bar{position:sticky;bottom:0;margin:8px -18px 0;background:var(--surface);padding:14px 18px calc(14px + env(safe-area-inset-bottom,0px));border-top:4px solid transparent;border-image:var(--holo) 1;display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .bar .t-label{color:var(--muted);font-size:.85rem;margin:0}
+  .bar .t-amount{font:800 1.35rem var(--display);margin:0}
+  .btn{border:0;border-radius:12px;background:var(--accent);color:#fff;font:600 1rem var(--body);padding:14px 22px;cursor:pointer}
+  .btn:hover{background:var(--accent-dark)}
+  .btn[disabled]{opacity:.6;cursor:wait}
+
+  .msg{margin:14px 0 0;font-weight:600;color:var(--danger)}
+  .msg:empty{display:none}
+  .done{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px 20px;border-top:6px solid transparent;border-image:var(--holo) 1}
+  .done h2{font:800 1.7rem/1.15 var(--display);margin:0 0 8px}
+  .done .oid{display:inline-block;background:var(--mint);border-radius:8px;padding:2px 10px;font-weight:600}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  [hidden]{display:none!important}
+  footer{height:24px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 id="shopName">Order Form</h1>
+    <p>Pick your items, pay by GCash or Maribank, and upload your payment screenshot. We’ll email you your order confirmation once we’ve checked that your payment arrived.</p>
+  </header>
+
+  <form id="orderForm" novalidate>
+    <fieldset>
+      <legend>Items</legend>
+      <p class="hint">Use + and − to set how many you want.</p>
+      <div id="products"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Your details</legend>
+      <label for="name">Full name</label>
+      <input id="name" type="text" autocomplete="name" required maxlength="100">
+      <label for="email">Email <span class="opt">(your confirmation is sent here)</span></label>
+      <input id="email" type="email" autocomplete="email" required maxlength="120">
+      <label for="phone">Mobile number</label>
+      <input id="phone" type="tel" autocomplete="tel" inputmode="tel" required maxlength="30">
+      <label for="address">Delivery address</label>
+      <textarea id="address" autocomplete="street-address" required maxlength="300"></textarea>
+      <label for="notes">Notes <span class="opt">(optional)</span></label>
+      <textarea id="notes" maxlength="500"></textarea>
+    </fieldset>
+
+    <fieldset>
+      <legend>Payment</legend>
+      <p class="amount" id="payAmount">Amount to pay: ₱0.00</p>
+      <div class="paytabs" id="payTabs" role="radiogroup" aria-label="Payment method"></div>
+      <div id="payPanel" class="qr" hidden></div>
+      <label for="reference">Reference number</label>
+      <input id="reference" type="text" required maxlength="60" autocomplete="off">
+      <label for="shot">Payment screenshot</label>
+      <input id="shot" type="file" accept="image/*" required>
+    </fieldset>
+
+    <fieldset>
+      <legend>Your order</legend>
+      <div id="summary"></div>
+    </fieldset>
+
+    <div class="hp" aria-hidden="true"><label>Website <input id="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+
+    <div class="bar">
+      <div>
+        <p class="t-label">Total</p>
+        <p class="t-amount" id="barTotal">₱0.00</p>
+      </div>
+      <button class="btn" id="submitBtn" type="submit">Place order</button>
+    </div>
+    <p class="msg" id="msg" role="alert" aria-live="assertive"></p>
+  </form>
+
+  <section class="done" id="done" hidden>
+    <h2>Order received</h2>
+    <p>Your order number is <span class="oid" id="doneId"></span></p>
+    <p>We’re checking your payment now. Once it’s verified, we’ll email your confirmation to <strong id="doneEmail"></strong>. Please check your spam folder if you don’t see it.</p>
+  </section>
+  <footer></footer>
+</div>
+
+<script>
+/* ============ EDIT THIS PART ============ */
+const CONFIG = {
+  SHOP_NAME: "Tenacia",
+  // Paste the Web app URL from Google Apps Script here (see SETUP.md)
+  APPS_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbzsyIgwgQc6-cdl_kLfeS7muEMLLRrLNHNnbZmKivIUW22eRnUQtZVNb9x7_3Jr9DjM/exec",
+  CURRENCY: "₱",
+  // Save your QR images in the same folder as this file with these names
+  PAYMENT: {
+    GCash:    { qr: "qr-gcash.png",    name: "Gi*****e A.", number: "09279835199" },
+    Maribank: { qr: "qr-maribank.png", name: "", number: "" }
+  },
+  // price: null = "Price coming soon". Put a number (e.g. 450) once you have it.
+  // variants: sizes or options, each one can be ordered separately. Use null for none.
+  // IMPORTANT: names and prices must match the PRICES list in Code.gs
+  PRODUCTS: [
+    { id: "shirt",     name: "Shirt",             price: 649, variants: ["S", "M", "L", "XL"] },
+    { id: "hoodie",    name: "Hoodie",            price: 899, variants: ["S", "M", "L", "XL"] },
+    { id: "trousers",  name: "Trousers",          price: 699, variants: ["S", "M", "L", "XL"] },
+    { id: "photobook", name: "Photobook",         price: 1999, variants: null },
+    { id: "photocard", name: "Unseen Photocards", price: 300, variants: null }
+  ]
+};
+/* ========================================= */
+
+const $ = (s, r = document) => r.querySelector(s);
+const money = n => CONFIG.CURRENCY + n.toLocaleString("en-PH", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const qty = {};
+const keyOf = (p, v) => p.id + "|" + (v || "");
+
+document.title = CONFIG.SHOP_NAME + " – Order Form";
+$("#shopName").textContent = CONFIG.SHOP_NAME;
+
+function lines() {
+  const out = [];
+  for (const p of CONFIG.PRODUCTS) {
+    const vs = p.variants && p.variants.length ? p.variants : [null];
+    for (const v of vs) {
+      const q = qty[keyOf(p, v)] || 0;
+      if (q > 0) out.push({ name: p.name, variant: v, qty: q, price: p.price });
+    }
+  }
+  return out;
+}
+function total() {
+  const ls = lines();
+  if (ls.some(l => l.price == null)) return null;
+  return ls.reduce((s, l) => s + l.qty * l.price, 0);
+}
+
+function stepper(p, v) {
+  const k = keyOf(p, v);
+  const label = p.name + (v ? " " + v : "");
+  return `<span class="stepper">
+    <button type="button" data-key="${k}" data-d="-1" aria-label="Fewer ${label}">−</button>
+    <output id="q-${CSS.escape(k)}" aria-live="polite">0</output>
+    <button type="button" data-key="${k}" data-d="1" aria-label="More ${label}">+</button>
+  </span>`;
+}
+
+function renderProducts() {
+  $("#products").innerHTML = CONFIG.PRODUCTS.map(p => {
+    const priceText = p.price == null ? "Price coming soon" : money(p.price);
+    const rows = (p.variants && p.variants.length ? p.variants : [null]).map(v =>
+      `<div class="vrow">${v ? `<span class="vlabel">${v}</span>` : ""}${stepper(p, v)}</div>`
+    ).join("");
+    return `<div class="product"><div class="p-head"><strong>${p.name}</strong><span class="price">${priceText}</span></div><div class="variants">${rows}</div></div>`;
+  }).join("");
+}
+
+function renderPayment() {
+  const names = Object.keys(CONFIG.PAYMENT);
+  $("#payTabs").innerHTML = names.map(n =>
+    `<label><input type="radio" name="pay" value="${n}" required><span>${n}</span></label>`
+  ).join("");
+  $("#payTabs").addEventListener("change", e => {
+    const n = e.target.value, c = CONFIG.PAYMENT[n];
+    const panel = $("#payPanel");
+    panel.hidden = false;
+    panel.innerHTML = `<img src="${c.qr}" alt="${n} QR code" onerror="this.style.display='none'">` +
+      (c.name ? `<p class="acct">${c.name}</p>` : "") +
+      (c.number ? `<p class="acct-sub">${c.number}</p>` : "") +
+      `<p class="acct-sub">Scan the QR code, pay the exact total, then upload your screenshot below.</p>`;
+  });
+}
+
+function refresh() {
+  const ls = lines(), t = total();
+  $("#summary").innerHTML = ls.length
+    ? ls.map(l => `<div class="summary-line"><span>${l.qty} × ${l.name}${l.variant ? " (" + l.variant + ")" : ""}</span><span>${l.price == null ? "—" : money(l.qty * l.price)}</span></div>`).join("")
+    : `<p class="summary-empty">Nothing added yet.</p>`;
+  const text = !ls.length ? money(0) : t == null ? "To be confirmed" : money(t);
+  $("#barTotal").textContent = text;
+  $("#payAmount").textContent = "Amount to pay: " + text;
+}
+
+$("#products").addEventListener("click", e => {
+  const b = e.target.closest("button[data-key]");
+  if (!b) return;
+  const k = b.dataset.key;
+  qty[k] = Math.max(0, Math.min(50, (qty[k] || 0) + Number(b.dataset.d)));
+  document.getElementById("q-" + k).textContent = qty[k];
+  refresh();
+});
+
+function compress(file, maxSide = 1280, quality = 0.8) {
+  return new Promise((resolve, reject) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onload = () => {
+      const s = Math.min(1, maxSide / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      resolve(c.toDataURL("image/jpeg", quality));
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("We couldn’t read that image. Try a different screenshot.")); };
+    img.src = url;
+  });
+}
+
+const msg = t => { $("#msg").textContent = t || ""; };
+
+$("#orderForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  msg("");
+  const ls = lines();
+  if (!ls.length) return msg("Add at least one item to your order.");
+  if (!e.target.reportValidity()) return;
+  if (CONFIG.APPS_SCRIPT_URL.includes("PASTE_")) return msg("The order form isn’t connected yet. Add the Apps Script URL in index.html.");
+
+  const btn = $("#submitBtn");
+  btn.disabled = true; btn.textContent = "Sending…";
+  try {
+    const screenshot = await compress($("#shot").files[0]);
+    const payload = {
+      name: $("#name").value, email: $("#email").value, phone: $("#phone").value,
+      address: $("#address").value, notes: $("#notes").value,
+      payment: document.querySelector("input[name=pay]:checked").value,
+      reference: $("#reference").value,
+      items: ls.map(({ name, variant, qty }) => ({ name, variant, qty })),
+      screenshot, website: $("#website").value
+    };
+    const res = await fetch(CONFIG.APPS_SCRIPT_URL, {
+      method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (!data.ok) throw new Error(data.error || "Something went wrong.");
+    $("#orderForm").hidden = true;
+    $("#doneId").textContent = data.orderId;
+    $("#doneEmail").textContent = payload.email;
+    $("#done").hidden = false;
+    window.scrollTo({ top: 0 });
+  } catch (err) {
+    msg(err.message && err.message !== "Failed to fetch" ? err.message : "We couldn’t send your order. Check your connection and try again.");
+    btn.disabled = false; btn.textContent = "Place order";
+  }
+});
+
+renderProducts(); renderPayment(); refresh();
+</script>
+</body>
+</html>
